@@ -1,0 +1,52 @@
+@model ReservationViewModel
+@{
+    ViewData["Title"] = "Nouveau rendez-vous";
+    Cabinet cabinet = Cabinet.Instance;
+}
+
+<h1>Nouveau rendez-vous</h1>
+<p class="sous-titre">Choisissez le patient, le médecin, le jour et l'heure. Un créneau déjà réservé est refusé.</p>
+
+@if (cabinet.Patients.Count == 0 || cabinet.Medecins.Count == 0)
+{
+    <p class="vide">Ajoutez d'abord au moins un patient et un médecin pour pouvoir réserver.</p>
+}
+else
+{
+    <section class="bloc">
+        <form method="post" asp-controller="RendezVous" asp-action="Reserver" class="formulaire formulaire-large">
+            <label>Patient
+                <select name="PatientId" required>
+                    @foreach (Patient patient in cabinet.Patients.Values)
+                    {
+                        <option value="@patient.Num" selected="@(Model.PatientId == patient.Num)">@patient.NomComplet</option>
+                    }
+                </select>
+            </label>
+            <label>Médecin
+                <select name="MedecinId" required>
+                    @foreach (Medecin medecin in cabinet.Medecins)
+                    {
+                        <option value="@medecin.Num" selected="@(Model.MedecinId == medecin.Num)">@medecin.ToString()</option>
+                    }
+                </select>
+            </label>
+            <label>Date
+                <input type="date" name="Date" value="@Model.Date" required />
+            </label>
+
+            <fieldset class="creneaux">
+                <legend>Créneau horaire</legend>
+                @foreach (string creneau in cabinet.Creneaux)
+                {
+                    <label class="creneau">
+                        <input type="radio" name="Creneau" value="@creneau" checked="@(Model.Creneau == creneau)" required />
+                        <span>@creneau</span>
+                    </label>
+                }
+            </fieldset>
+
+            <button class="bouton">Réserver ce créneau</button>
+        </form>
+    </section>
+}

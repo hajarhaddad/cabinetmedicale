@@ -1,0 +1,50 @@
+@model Cabinet
+@{
+    ViewData["Title"] = "Salle d'attente";
+    Patient prochain = Model.VoirProchainPatient();
+}
+
+<h1>Salle d'attente</h1>
+<p class="sous-titre">Les patients sont appelés dans leur ordre d'arrivée.</p>
+
+<div class="deux-colonnes">
+    <section class="bloc">
+        <h2>Patients en attente (@Model.SalleAttente.Count)</h2>
+        @if (Model.SalleAttente.Count == 0)
+        {
+            <p class="vide">La salle d'attente est vide. Enregistrez l'arrivée d'un patient.</p>
+        }
+        else
+        {
+            <ol class="file">
+                @foreach (Patient patient in Model.SalleAttente)
+                {
+                    <li>@patient.NomComplet</li>
+                }
+            </ol>
+            <p class="note">Prochain à appeler : <strong>@prochain.NomComplet</strong></p>
+            <form method="post" asp-controller="SalleAttente" asp-action="Appeler">
+                <button class="bouton">Appeler le patient suivant</button>
+            </form>
+        }
+        @if (Model.DernierPatientAppele != null)
+        {
+            <p class="note">Dernier patient appelé : @Model.DernierPatientAppele.NomComplet</p>
+        }
+    </section>
+
+    <section class="bloc">
+        <h2>Enregistrer une arrivée</h2>
+        <form method="post" asp-controller="SalleAttente" asp-action="Ajouter" class="formulaire">
+            <label>Patient arrivé
+                <select name="patientId" required>
+                    @foreach (Patient patient in Model.Patients.Values)
+                    {
+                        <option value="@patient.Num">@patient.NomComplet</option>
+                    }
+                </select>
+            </label>
+            <button class="bouton">Ajouter à la salle d'attente</button>
+        </form>
+    </section>
+</div>

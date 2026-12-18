@@ -1,0 +1,11 @@
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\bin\Debug\net8.0\CabinetMedicalMetier.deps.json
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\bin\Debug\net8.0\CabinetMedicalMetier.dll
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\bin\Debug\net8.0\CabinetMedicalMetier.pdb
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\CabinetMedicalMetier.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\CabinetMedicalMetier.AssemblyInfoInputs.cache
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\CabinetMedicalMetier.AssemblyInfo.cs
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\CabinetMedicalMetier.csproj.CoreCompileInputs.cache
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\CabinetMedicalMetier.dll
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\refint\CabinetMedicalMetier.dll
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\CabinetMedicalMetier.pdb
+C:\Users\P14\Desktop\CabinetMedicalSolution\CabinetMedicalMetier\obj\Debug\net8.0\ref\CabinetMedicalMetier.dll

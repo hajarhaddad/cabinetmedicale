@@ -1,0 +1,88 @@
+@model RendezVousListeViewModel
+@{
+    ViewData["Title"] = "Rendez-vous";
+    Cabinet cabinet = Cabinet.Instance;
+    bool aucun = true;
+}
+
+<div class="entete">
+    <div>
+        <h1>Rendez-vous</h1>
+        <p class="sous-titre">Confirmez, terminez ou annulez les rendez-vous du cabinet.</p>
+    </div>
+    <a asp-controller="RendezVous" asp-action="Reserver" class="bouton">Nouveau rendez-vous</a>
+</div>
+
+<div class="filtres">
+    <a asp-action="Index" asp-route-filtre="tous" class="@(Model.Filtre == "tous" ? "actif" : "")">Tous</a>
+    <a asp-action="Index" asp-route-filtre="attente" class="@(Model.Filtre == "attente" ? "actif" : "")">En attente</a>
+    <a asp-action="Index" asp-route-filtre="confirmes" class="@(Model.Filtre == "confirmes" ? "actif" : "")">Confirmés</a>
+    <form method="get" asp-action="Index" class="filtre-medecin">
+        <input type="hidden" name="filtre" value="medecin" />
+        <select name="medecinId" aria-label="Médecin">
+            @foreach (Medecin medecin in cabinet.Medecins)
+            {
+                <option value="@medecin.Num" selected="@(Model.MedecinId == medecin.Num)">Dr @medecin.NomComplet</option>
+            }
+        </select>
+        <button class="bouton bouton-petit bouton-neutre">Filtrer par médecin</button>
+    </form>
+</div>
+
+<section class="bloc">
+    <div class="tableau-conteneur">
+        <table>
+            <thead>
+                <tr><th>N°</th><th>Date</th><th>Heure</th><th>Patient</th><th>Médecin</th><th>Statut</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (RendezVous rdv in Model.ListeRendezVous)
+                {
+                    aucun = false;
+                    <tr>
+                        <td>@rdv.Num</td>
+                        <td>@rdv.Date</td>
+                        <td>@rdv.Creneau</td>
+                        <td>@(rdv.Patient?.NomComplet)</td>
+                        <td>@(rdv.Medecin?.ToString())</td>
+                        <td><span class="@("badge statut-" + rdv.Statut.ToString().ToLower())">@rdv.StatutLibelle</span></td>
+                        <td class="actions">
+                            @if (rdv.Statut == StatutRdv.EnAttente)
+                            {
+                                <form method="post" asp-controller="RendezVous" asp-action="Confirmer">
+                                    <input type="hidden" name="id" value="@rdv.Num" />
+                                    <button class="bouton bouton-petit">Confirmer</button>
+                                </form>
+                            }
+                            @if (rdv.Statut == StatutRdv.Confirme)
+                            {
+                                <form method="post" asp-controller="RendezVous" asp-action="Terminer">
+                                    <input type="hidden" name="id" value="@rdv.Num" />
+                                    <button class="bouton bouton-petit">Terminer</button>
+                                </form>
+                            }
+                            @if (rdv.Statut == StatutRdv.EnAttente || rdv.Statut == StatutRdv.Confirme)
+                            {
+                                <form method="post" asp-controller="RendezVous" asp-action="Annuler">
+                                    <input type="hidden" name="id" value="@rdv.Num" />
+                                    <button class="bouton bouton-petit bouton-danger">Annuler</button>
+                                </form>
+                            }
+                            @if (rdv.Statut == StatutRdv.Annule)
+                            {
+                                <form method="post" asp-controller="RendezVous" asp-action="Supprimer">
+                                    <input type="hidden" name="id" value="@rdv.Num" />
+                                    <button class="bouton bouton-petit bouton-neutre">Supprimer</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (aucun)
+    {
+        <p class="vide">Aucun rendez-vous pour ce filtre. Prenez-en un avec « Nouveau rendez-vous ».</p>
+    }
+</section>

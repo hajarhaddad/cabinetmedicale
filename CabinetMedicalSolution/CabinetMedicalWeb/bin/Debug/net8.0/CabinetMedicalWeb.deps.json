@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "CabinetMedicalWeb/1.0.0": {
+        "dependencies": {
+          "CabinetMedicalMetier": "1.0.0"
+        },
+        "runtime": {
+          "CabinetMedicalWeb.dll": {}
+        }
+      },
+      "CabinetMedicalMetier/1.0.0": {
+        "runtime": {
+          "CabinetMedicalMetier.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CabinetMedicalWeb/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CabinetMedicalMetier/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

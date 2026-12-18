@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>CabinetMedicalWeb</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Référence de projet vers la bibliothèque de classes métier -->
+  <ItemGroup>
+    <ProjectReference Include="..\CabinetMedicalMetier\CabinetMedicalMetier.csproj" />
+  </ItemGroup>
+
+</Project>

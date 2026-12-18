@@ -1,0 +1,178 @@
+/* Cabinet médical - feuille de style unique (aucune dépendance externe) */
+:root {
+    --pin: #1b4d45;
+    --pin-fonce: #123830;
+    --brume: #eef3f1;
+    --blanc: #ffffff;
+    --encre: #1e2b2a;
+    --gris: #5b6b69;
+    --trait: #d5dfdc;
+    --attente: #8a5a0f;   --attente-fond: #fbf0d9;
+    --ok: #20653f;        --ok-fond: #dff1e6;
+    --annule: #9a3631;    --annule-fond: #f8e3e1;
+    --fini: #3d4f6b;      --fini-fond: #e3e9f2;
+    --police: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --police-titre: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    min-height: 100vh;
+    font-family: var(--police);
+    color: var(--encre);
+    background: var(--brume);
+    line-height: 1.5;
+}
+
+/* --- Barre latérale --- */
+.lateral {
+    background: var(--pin);
+    color: #e6f0ed;
+    padding: 1.5rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+.marque { display: flex; flex-direction: column; }
+.marque-nom { font-family: var(--police-titre); font-size: 1.45rem; color: #fff; }
+.marque-sous { font-size: .85rem; color: #a9c6bf; }
+.lateral nav { display: flex; flex-direction: column; gap: .15rem; }
+.lateral nav a {
+    color: #d3e4df; text-decoration: none;
+    padding: .55rem .75rem; border-radius: .4rem;
+}
+.lateral nav a:hover { background: var(--pin-fonce); }
+.lateral nav a.actif { background: var(--blanc); color: var(--pin); font-weight: 600; }
+.lateral .bouton-clair { margin-top: auto; text-align: center; }
+
+/* --- Contenu --- */
+.contenu { padding: 2rem 2.5rem 3rem; max-width: 70rem; width: 100%; }
+h1 { font-family: var(--police-titre); font-size: 2rem; font-weight: 600; margin: 0 0 .2rem; color: var(--pin-fonce); }
+h2 { font-family: var(--police-titre); font-size: 1.2rem; font-weight: 600; margin: 0 0 .8rem; color: var(--pin-fonce); }
+.sous-titre { color: var(--gris); margin: 0 0 1.5rem; }
+.entete { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+
+.bloc {
+    background: var(--blanc);
+    border: 1px solid var(--trait);
+    border-radius: .5rem;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.2rem;
+}
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.deux-colonnes .bloc { margin-bottom: 0; }
+.deux-colonnes { margin-bottom: 1.2rem; }
+
+/* --- Chiffres du tableau de bord --- */
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 1.2rem; }
+.chiffres div { border-left: 4px solid var(--pin); background: var(--blanc); padding: .7rem 1rem; border-radius: 0 .5rem .5rem 0; }
+.chiffres strong { display: block; font-family: var(--police-titre); font-size: 2rem; line-height: 1.1; color: var(--pin-fonce); }
+.chiffres span { color: var(--gris); font-size: .9rem; }
+
+/* --- Salle d'attente : file numérotée (c'est une vraie séquence) --- */
+.file { list-style: none; counter-reset: rang; margin: 0 0 1rem; padding: 0; }
+.file li {
+    counter-increment: rang;
+    display: flex; align-items: center; gap: .8rem;
+    padding: .55rem .8rem; margin-bottom: .4rem;
+    border: 1px dashed var(--trait); border-radius: .4rem;
+}
+.file li::before {
+    content: counter(rang);
+    display: grid; place-items: center;
+    width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: var(--pin); color: #fff; font-weight: 600; font-size: .9rem;
+}
+.file li:first-child { border-style: solid; border-color: var(--pin); background: var(--brume); font-weight: 600; }
+
+.journal, .equipe, .statuts { list-style: none; margin: 0 0 1rem; padding: 0; }
+.journal li { padding: .35rem 0; border-bottom: 1px solid var(--brume); font-size: .93rem; }
+.journal li:first-child { font-weight: 600; }
+.equipe li { display: flex; flex-direction: column; padding: .4rem 0; border-bottom: 1px solid var(--brume); }
+.equipe span { color: var(--gris); font-size: .88rem; }
+.statuts li { display: flex; align-items: center; gap: .6rem; padding: .25rem 0; }
+.note { color: var(--gris); font-size: .93rem; margin: .6rem 0 0; }
+.vide { color: var(--gris); font-style: italic; margin: .4rem 0 1rem; }
+.lien { color: var(--pin); font-weight: 600; }
+
+/* --- Messages --- */
+.message { padding: .75rem 1rem; border-radius: .4rem; margin-bottom: 1.2rem; border-left: 4px solid; }
+.message-ok { background: var(--ok-fond); border-color: var(--ok); color: var(--ok); }
+.message-erreur { background: var(--annule-fond); border-color: var(--annule); color: var(--annule); font-weight: 600; }
+
+/* --- Boutons --- */
+.bouton {
+    display: inline-block; cursor: pointer;
+    font: inherit; font-weight: 600; text-decoration: none;
+    background: var(--pin); color: #fff;
+    border: 1px solid var(--pin); border-radius: .4rem;
+    padding: .55rem 1rem;
+}
+.bouton:hover { background: var(--pin-fonce); }
+.bouton-clair { background: var(--blanc); color: var(--pin); border-color: var(--blanc); }
+.bouton-clair:hover { background: var(--brume); }
+.bouton-petit { padding: .25rem .65rem; font-size: .85rem; }
+.bouton-danger { background: var(--blanc); color: var(--annule); border-color: var(--annule); }
+.bouton-danger:hover { background: var(--annule-fond); }
+.bouton-neutre { background: var(--blanc); color: var(--encre); border-color: var(--trait); }
+.bouton-neutre:hover { background: var(--brume); }
+:focus-visible { outline: 3px solid #2f8f7f; outline-offset: 2px; }
+
+/* --- Formulaires --- */
+.formulaire { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; align-items: end; }
+.formulaire-large { grid-template-columns: 1fr 1fr; }
+.formulaire label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; font-size: .92rem; }
+input[type=text], input[type=number], input[type=date], select {
+    font: inherit; font-weight: 400; padding: .5rem .6rem;
+    border: 1px solid var(--trait); border-radius: .4rem; background: #fff; color: var(--encre);
+}
+.creneaux { grid-column: 1 / -1; border: 1px solid var(--trait); border-radius: .4rem; padding: .6rem .8rem .9rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.creneaux legend { font-weight: 600; font-size: .92rem; padding: 0 .3rem; }
+.formulaire .creneau { flex-direction: row; font-weight: 400; }
+.creneau input { position: absolute; opacity: 0; }
+.creneau span { display: block; padding: .45rem .9rem; border: 1px solid var(--trait); border-radius: 2rem; cursor: pointer; }
+.creneau input:checked + span { background: var(--pin); color: #fff; border-color: var(--pin); }
+.creneau input:focus-visible + span { outline: 3px solid #2f8f7f; outline-offset: 2px; }
+.formulaire-large .bouton { grid-column: 1 / -1; justify-self: start; }
+
+/* --- Filtres --- */
+.filtres { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.filtres > a { text-decoration: none; color: var(--encre); background: var(--blanc); border: 1px solid var(--trait); padding: .35rem .9rem; border-radius: 2rem; }
+.filtres > a.actif { background: var(--pin); color: #fff; border-color: var(--pin); }
+.filtre-medecin { display: flex; gap: .4rem; margin-left: auto; }
+.filtre-medecin select { padding: .3rem .5rem; }
+
+/* --- Tableaux --- */
+.tableau-conteneur { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th { text-align: left; color: var(--gris); font-weight: 600; font-size: .85rem; border-bottom: 2px solid var(--trait); padding: .5rem .6rem; }
+td { padding: .6rem; border-bottom: 1px solid var(--brume); vertical-align: middle; }
+.actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+.actions form { margin: 0; }
+details summary { cursor: pointer; color: var(--pin); }
+details { font-size: .88rem; max-width: 22rem; }
+
+/* --- Badges de statut --- */
+.badge { display: inline-block; padding: .1rem .65rem; border-radius: 2rem; font-size: .82rem; font-weight: 600; }
+.statut-enattente { background: var(--attente-fond); color: var(--attente); }
+.statut-confirme { background: var(--ok-fond); color: var(--ok); }
+.statut-annule { background: var(--annule-fond); color: var(--annule); }
+.statut-termine { background: var(--fini-fond); color: var(--fini); }
+
+/* --- Petits écrans --- */
+@media (max-width: 52rem) {
+    body { grid-template-columns: 1fr; }
+    .lateral { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .lateral nav { flex-direction: row; flex-wrap: wrap; }
+    .lateral .bouton-clair { margin-top: 0; }
+    .contenu { padding: 1.2rem; }
+    .deux-colonnes, .formulaire-large { grid-template-columns: 1fr; }
+    .chiffres { grid-template-columns: 1fr 1fr; }
+}

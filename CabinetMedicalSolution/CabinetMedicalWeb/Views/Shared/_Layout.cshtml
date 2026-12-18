@@ -1,0 +1,45 @@
+@{
+    string controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Cabinet médical</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <aside class="lateral">
+        <div class="marque">
+            <span class="marque-nom">Cabinet médical</span>
+            <span class="marque-sous">Agenda et accueil</span>
+        </div>
+        <nav aria-label="Navigation principale">
+            <a asp-controller="Home" asp-action="Index" class="@(controleur == "Home" ? "actif" : "")">Tableau de bord</a>
+            <a asp-controller="RendezVous" asp-action="Index" class="@(controleur == "RendezVous" ? "actif" : "")">Rendez-vous</a>
+            <a asp-controller="SalleAttente" asp-action="Index" class="@(controleur == "SalleAttente" ? "actif" : "")">Salle d'attente</a>
+            <a asp-controller="Patients" asp-action="Index" class="@(controleur == "Patients" ? "actif" : "")">Patients</a>
+            <a asp-controller="Medecins" asp-action="Index" class="@(controleur == "Medecins" ? "actif" : "")">Médecins</a>
+        </nav>
+        <a asp-controller="RendezVous" asp-action="Reserver" class="bouton bouton-clair">Nouveau rendez-vous</a>
+    </aside>
+
+    <main class="contenu">
+        @if (TempData["Succes"] != null)
+        {
+            <div class="message message-ok" role="status">@TempData["Succes"]</div>
+        }
+        @if (TempData["Erreur"] != null)
+        {
+            <div class="message message-erreur" role="alert">@TempData["Erreur"]</div>
+        }
+        @if (ViewBag.Erreur != null)
+        {
+            <div class="message message-erreur" role="alert">@ViewBag.Erreur</div>
+        }
+
+        @RenderBody()
+    </main>
+</body>
+</html>

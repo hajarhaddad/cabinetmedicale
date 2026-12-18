@@ -1,0 +1,54 @@
+@model Cabinet
+@{
+    ViewData["Title"] = "Médecins";
+}
+
+<h1>Médecins</h1>
+<p class="sous-titre">@Model.Medecins.Count médecin(s) au cabinet</p>
+
+<section class="bloc">
+    <h2>Ajouter un médecin</h2>
+    <form method="post" asp-controller="Medecins" asp-action="Ajouter" class="formulaire">
+        <label>Prénom
+            <input type="text" name="prenom" required />
+        </label>
+        <label>Nom
+            <input type="text" name="nom" required />
+        </label>
+        <label>Spécialité
+            <select name="specialite">
+                @foreach (Specialite specialite in Enum.GetValues(typeof(Specialite)))
+                {
+                    <option value="@specialite">@Medecin.ObtenirLibelleSpecialite(specialite)</option>
+                }
+            </select>
+        </label>
+        <label>Tarif de consultation (DH)
+            <input type="number" name="tarif" min="1" step="1" value="250" required />
+        </label>
+        <button class="bouton">Ajouter le médecin</button>
+    </form>
+</section>
+
+<section class="bloc">
+    <h2>Liste des médecins</h2>
+    <div class="tableau-conteneur">
+        <table>
+            <thead>
+                <tr><th>N°</th><th>Médecin</th><th>Spécialité</th><th>Consultation</th><th>Fiche</th></tr>
+            </thead>
+            <tbody>
+                @foreach (Medecin medecin in Model.Medecins)
+                {
+                    <tr>
+                        <td>@medecin.Num</td>
+                        <td>Dr @medecin.NomComplet</td>
+                        <td>@medecin.SpecialiteLibelle</td>
+                        <td>@medecin.TarifConsultation.ToString("0") DH</td>
+                        <td><details><summary>Voir</summary>@medecin.AfficherDetails()</details></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

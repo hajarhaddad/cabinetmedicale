@@ -1,0 +1,57 @@
+@model Cabinet
+@{
+    ViewData["Title"] = "Patients";
+}
+
+<h1>Patients</h1>
+<p class="sous-titre">@Model.Patients.Count patient(s) enregistré(s)</p>
+
+<section class="bloc">
+    <h2>Ajouter un patient</h2>
+    <form method="post" asp-controller="Patients" asp-action="Ajouter" class="formulaire">
+        <label>Prénom
+            <input type="text" name="prenom" required />
+        </label>
+        <label>Nom
+            <input type="text" name="nom" required />
+        </label>
+        <label>Téléphone
+            <input type="text" name="telephone" placeholder="0661-000000" />
+        </label>
+        <label>Âge
+            <input type="number" name="age" min="0" max="120" />
+        </label>
+        <label>Assurance
+            <select name="assure">
+                <option value="">Non précisée</option>
+                <option value="true">Assuré</option>
+                <option value="false">Non assuré</option>
+            </select>
+        </label>
+        <button class="bouton">Ajouter le patient</button>
+    </form>
+</section>
+
+<section class="bloc">
+    <h2>Liste des patients</h2>
+    <div class="tableau-conteneur">
+        <table>
+            <thead>
+                <tr><th>N°</th><th>Patient</th><th>Âge</th><th>Assurance</th><th>Téléphone</th><th>Fiche</th></tr>
+            </thead>
+            <tbody>
+                @foreach (Patient patient in Model.Patients.Values)
+                {
+                    <tr>
+                        <td>@patient.Num</td>
+                        <td>@patient.NomComplet</td>
+                        <td>@(patient.Age.HasValue ? patient.Age.Value + " ans" : "-")</td>
+                        <td>@(patient.Assure.HasValue ? (patient.Assure.Value ? "Assuré" : "Non assuré") : "-")</td>
+                        <td>@patient.Telephone</td>
+                        <td><details><summary>Voir</summary>@patient.AfficherDetails()</details></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
